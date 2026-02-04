@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Una Pregunta Especial ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        body {
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            /* Fondo suave romántico */
+            background: linear-gradient(135deg, #fff1eb 0%, #ace0f9 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            transition: opacity 0.5s ease;
+            overflow-x: hidden; /* Evita scroll horizontal si el botón se mueve al borde */
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.90);
+            padding: 30px 20px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+            margin: auto;
+            position: relative;
+        }
+
+        h1.titulo-principal {
+            font-family: 'Dancing Script', cursive;
+            color: #d63384;
+            font-size: 2.8rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        p.intro {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        /* --- ESTILOS DE LA IMAGEN --- */
+        .collage-container {
+            width: 100%;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border: 4px solid #fff;
+            position: relative;
+        }
+
+        .collage-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        /* Efecto zoom suave al pasar el mouse por la foto */
+        .collage-container:hover .collage-img {
+            transform: scale(1.03);
+        }
+
+        h2.pregunta {
+            color: #444;
+            margin-bottom: 30px;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* --- BOTONES --- */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            height: 60px; /* Espacio reservado para los botones */
+            align-items: center; 
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        #siBtn {
+            background: linear-gradient(45deg, #ff4757, #ff6b81);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+            z-index: 100;
+        }
+        #siBtn:active { transform: scale(0.95); }
+
+        #noBtn {
+            background-color: #dfe4ea;
+            color: #2f3542;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: absolute; /* Clave para el movimiento */
+            right: 15%; /* Posición inicial */
+        }
+
+        /* --- PANTALLA FINAL APASIONADA --- */
+        #pantallaFinal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        #pantallaFinal.activo {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Corazón CSS latiendo */
+        .corazon-latino {
+            position: relative;
+            width: 100px;
+            height: 90px;
+            animation: latido 1.2s infinite;
+            margin-bottom: 30px;
+        }
+        .corazon-latino::before,
+        .corazon-latino::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 52px;
+            height: 80px;
+            border-radius: 50px 50px 0 0;
+            background: #ff3838;
+        }
+        .corazon-latino::before { left: 50px; transform: rotate(-45deg); transform-origin: 0 100%; }
+        .corazon-latino::after { left: 0; transform: rotate(45deg); transform-origin: 100% 100%; }
+
+        @keyframes latido {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.2); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+            60% { transform: scale(1); }
+        }
+
+        .mensaje-pasion {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            padding: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease 0.5s;
+        }
+        #pantallaFinal.activo .mensaje-pasion { opacity: 1; transform: translateY(0); }
+        .mensaje-pasion h2 { font-family: 'Dancing Script', cursive; font-size: 3.5rem; margin: 0; }
+        .mensaje-pasion p { font-size: 1.3rem; margin-top: 15px; font-weight: 300; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContent">
+        <h1 class="titulo-principal">Hola mi Amor ❤️</h1>
+        <p class="intro">He recopilado nuestros mejores momentos...</p>
+        
+        <div class="collage-container">
+            <img src="TEAMO.jpg" alt="Nosotros" class="collage-img">
+        </div>
+
+        <h2 class="pregunta">¿Quieres ser mi San Valentín?</h2>
+
+        <div class="btn-container">
+            <button id="siBtn">🥰 ¡Siii!</button>
+            <button id="noBtn">🤔 No sé</button>
+        </div>
+    </div>
+
+    <div id="pantallaFinal">
+        <div class="corazon-latino"></div>
+        <div class="mensaje-pasion">
+            <h2>¡SÍ! TE AMO 😍</h2>
+            <p>Gracias por elegirme durante estos 5 años y los que faltan preciosa.<br>Eres lo mejor de mi vida.</p>
+        </div>
+    </div>
+
+    <script>
+        const siBtn = document.getElementById('siBtn');
+        const noBtn = document.getElementById('noBtn');
+        const mainContent = document.getElementById('mainContent');
+        const pantallaFinal = document.getElementById('pantallaFinal');
+
+        // --- LÓGICA DEL BOTÓN "NO" (Modo Imposible) ---
+        let movido = false;
+        
+        function moverBoton() {
+            // Obtenemos dimensiones de la ventana y del botón
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            const btnRect = noBtn.getBoundingClientRect();
+
+            // Si es la primera vez, cambiamos a fixed para moverlo libremente por toda la pantalla
+            if (!movido) {
+                noBtn.style.position = "fixed";
+                movido = true;
+            }
+
+            // Calculamos nueva posición aleatoria (respetando margenes)
+            const margin = 50; 
+            const newX = Math.random() * (width - btnRect.width - margin);
+            const newY = Math.random() * (height - btnRect.height - margin);
+
+            // Aplicamos coordenadas
+            noBtn.style.left = newX + "px";
+            noBtn.style.top = newY + "px";
+        }
+
+        // Eventos para PC (mouse) y Celular (touch)
+        noBtn.addEventListener('mouseover', moverBoton);
+        noBtn.addEventListener('touchstart', (e) => { 
+            e.preventDefault(); // Evita el click
+            moverBoton(); 
+        });
+        noBtn.addEventListener('click', (e) => { 
+            e.preventDefault(); // Por seguridad
+            moverBoton(); 
+        });
+
+        // --- LÓGICA DEL BOTÓN "SÍ" (Efecto Amor) ---
+        siBtn.addEventListener('click', () => {
+            // 1. Lanzar Confeti
+            confetti({
+                particleCount: 150,
+                spread: 100,
+                origin: { y: 0.6 },
+                colors: ['#ff3838', '#ff9a9e', '#ffffff']
+            });
+
+            // 2. Desvanecer la tarjeta principal
+            mainContent.style.opacity = '0';
+            mainContent.style.transform = 'scale(0.8)'; // Efecto de alejamiento
+            mainContent.style.transition = 'all 0.5s ease';
+
+            // 3. Mostrar la pantalla final
+            setTimeout(() => {
+                mainContent.style.display = 'none'; // Quitar del DOM
+                pantallaFinal.classList.add('activo'); // Activar animación final
+                
+                // Segundo disparo de confeti en la pantalla final
+                var end = Date.now() + (3 * 1000);
+                (function frame() {
+                    confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff3838', '#fff'] });
+                    confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff3838', '#fff'] });
+                    if (Date.now() < end) { requestAnimationFrame(frame); }
+                }());
+            }, 500);
+        });
+    </script>
+</body>
+</html>
